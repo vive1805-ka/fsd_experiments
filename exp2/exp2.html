@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Simple Fruit Cart</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #e0f7fa 0%, #80deea 100%);
+            padding: 20px;
+            color: #333;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .box {
+            /* Increased width from 500px to 600px to give buttons more space */
+            width: 600px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #00796b;
+            margin-top: 0;
+        }
+
+        select,
+        input,
+        button {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 15px;
+        }
+
+        button {
+            background-color: #4CAF50;
+            /* Green */
+            color: white;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        table {
+            width: 100%;
+            margin-top: 20px;
+            border-collapse: collapse;
+            overflow: hidden;
+            border-radius: 8px;
+        }
+
+        th,
+        td {
+            border: 1px solid #e0e0e0;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #00acc1;
+            /* Cyan */
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        .small-btn {
+            width: 32px;
+            padding: 4px;
+            margin: 0 4px;
+            background-color: #2196F3;
+            /* Blue */
+            color: white;
+            border-radius: 4px;
+        }
+
+        .small-btn:hover {
+            background-color: #0b7dda;
+        }
+
+        .remove-btn {
+            background-color: #f44336;
+            /* Red */
+            padding: 6px 10px;
+            width: auto;
+        }
+
+        .remove-btn:hover {
+            background-color: #da190b;
+        }
+
+        .total {
+            margin-top: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            text-align: right;
+            color: #d32f2f;
+            /* Dark Red */
+            padding: 10px;
+            background: #ffebee;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="box">
+        <h2>Fruit Shopping Cart</h2>
+
+        <select id="fruit"></select>
+        <input type="number" id="qty" placeholder="Enter quantity" min="1">
+        <button onclick="addItem()">Add to Cart</button>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Fruit</th>
+                    <th>Price</th>
+                    <th>Qty</th>
+                    <th>Total</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="cart"></tbody>
+        </table>
+
+        <div class="total" id="grandTotal">Grand Total: 0 Rupees</div>
+    </div>
+
+    <script>
+
+        let fruits = {
+            Apple: { stock: 20, price: 100 },
+            Banana: { stock: 5, price: 40 },
+            Orange: { stock: 5, price: 60 },
+            Mango: { stock: 3, price: 120 },
+            Grapes: { stock: 2, price: 80 }
+        };
+
+        let cart = [];
+
+        function loadFruits() {
+            let select = document.getElementById("fruit");
+            select.innerHTML = "";
+
+            for (let name in fruits) {
+                if (fruits[name].stock > 0) {
+                    let option = document.createElement("option");
+                    option.value = name;
+                    option.textContent = `${name} - ${fruits[name].price} Rupees (Available: ${fruits[name].stock})`;
+                    select.appendChild(option);
+                }
+            }
+        }
+
+        function addItem() {
+            let name = document.getElementById("fruit").value;
+            let quantity = parseInt(document.getElementById("qty").value);
+
+            if (!quantity || quantity <= 0) return;
+            if (quantity > fruits[name].stock) return alert("Not enough stock available");
+
+            let item = cart.find(i => i.name === name);
+
+            if (item) {
+                item.qty += quantity;
+            } else {
+                cart.push({ name: name, price: fruits[name].price, qty: quantity });
+            }
+
+            fruits[name].stock -= quantity;
+
+            displayCart();
+            loadFruits();
+            document.getElementById("qty").value = "";
+        }
+
+        function increase(index) {
+            let item = cart[index];
+
+            if (fruits[item.name].stock > 0) {
+                item.qty++;
+                fruits[item.name].stock--;
+            }
+
+            displayCart();
+            loadFruits();
+        }
+
+        function decrease(index) {
+            let item = cart[index];
+
+            item.qty--;
+            fruits[item.name].stock++;
+
+            if (item.qty === 0) {
+                cart.splice(index, 1);
+            }
+
+            displayCart();
+            loadFruits();
+        }
+
+        function removeItem(index) {
+            let item = cart[index];
+            fruits[item.name].stock += item.qty;
+            cart.splice(index, 1);
+
+            displayCart();
+            loadFruits();
+        }
+
+        function displayCart() {
+            let tbody = document.getElementById("cart");
+            tbody.innerHTML = "";
+            let total = 0;
+
+            cart.forEach((item, index) => {
+                let itemTotal = item.price * item.qty;
+                total += itemTotal;
+
+                tbody.innerHTML += `
+            <tr>
+                <td>${item.name}</td>
+                <td>${item.price} Rupees</td>
+                <td>
+                    <button class="small-btn" onclick="decrease(${index})">-</button>
+                    ${item.qty}
+                    <button class="small-btn" onclick="increase(${index})">+</button>
+                </td>
+                <td>${itemTotal} Rupees</td>
+                <td>
+                    <button class="remove-btn" onclick="removeItem(${index})">Remove</button>
+                </td>
+            </tr>
+        `;
+            });
+
+            document.getElementById("grandTotal").textContent = "Grand Total: " + total + " Rupees";
+        }
+
+        loadFruits();
+
+    </script>
+
+</body>
+
+</html>

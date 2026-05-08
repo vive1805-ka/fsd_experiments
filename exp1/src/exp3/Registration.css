@@ -1,0 +1,173 @@
+/* Sky blue page background */
+body {
+    margin: 0;
+    padding: 20px;
+    background-color: #87CEEB;
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+/* main container: column layout, centered */
+.container {
+    width: 100%;
+    max-width: 950px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Form card – reduced padding, clean look */
+.form-card {
+    width: 100%;
+    max-width: 500px;
+    padding: 15px 20px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+    margin-bottom: 25px;
+    box-sizing: border-box;
+}
+
+/* Title at the top */
+.form-card h2 {
+    text-align: center;
+    margin: 5px 0 15px 0;
+    color: #000080;
+    font-size: 24px;
+    font-weight: 600;
+}
+
+/* Form fields – minimal spacing */
+.form-card label {
+    display: block;
+    margin-top: 8px;
+    font-weight: 600;
+    color: #222;
+    font-size: 14px;
+}
+
+/* Input boxes: white background, black text */
+.form-card input,
+.form-card select,
+.form-card textarea {
+    width: 100%;
+    padding: 8px 10px;
+    margin-top: 3px;
+    border-radius: 5px;
+    border: 1px solid #aaa;
+    font-size: 14px;
+    color: #000000;
+    /* black text */
+    background-color: #ffffff;
+    /* white background */
+    box-sizing: border-box;
+}
+
+/* Focus effect */
+.form-card input:focus,
+.form-card select:focus,
+.form-card textarea:focus {
+    outline: none;
+    border-color: #000080;
+    box-shadow: 0 0 0 2px rgba(0, 0, 128, 0.1);
+}
+
+/* Remove browser autofill grey and enforce white background */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0px 1000px white inset !important;
+    -webkit-text-fill-color: #000000 !important;
+    transition: background-color 5000s ease-in-out 0s;
+}
+
+/* Textarea */
+textarea {
+    resize: none;
+    height: 60px;
+}
+
+/* Button – compact */
+button {
+    width: 100%;
+    padding: 8px;
+    margin: 12px 0 5px 0;
+    background-color: #000080;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+button:hover {
+    background-color: #0000cd;
+}
+
+/* Error text */
+.error {
+    color: red;
+    font-size: 12px;
+}
+
+/* Table Styles (below the form) */
+.table-container {
+    width: 100%;
+    max-width: 900px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    padding: 15px 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    box-sizing: border-box;
+}
+
+.table-container h3 {
+    margin: 0 0 12px 0;
+    color: #000080;
+    font-size: 20px;
+    text-align: left;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 5px;
+}
+
+/* the actual table */
+.student-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.student-table th {
+    background-color: #000080;
+    color: white;
+    padding: 10px 6px;
+    font-weight: 600;
+    text-align: left;
+    border: 1px solid #000080;
+}
+
+.student-table td {
+    padding: 8px 6px;
+    border: 1px solid #aaa;
+    vertical-align: top;
+    color: #000000;
+    /* black text in table cells */
+}
+
+.student-table tbody tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+/* message when no students */
+.no-data {
+    text-align: center;
+    padding: 20px;
+    color: #666;
+    font-style: italic;
+}

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Online Voting Registration</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #e6e6e6;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 20px 0;
+            margin: 0;
+        }
+
+        .box {
+            width: 500px;
+            padding: 25px;
+            background: #fdfefe;
+            border-radius: 10px;
+            border: 2px solid #007bff;
+        }
+
+        h2 {
+            text-align: center;
+            color: #007bff;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 8px;
+        }
+
+        input,
+        select,
+        textarea,
+        button {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border-radius: 5px;
+            border: 1px solid #888;
+        }
+
+        .gender input {
+            width: auto;
+        }
+
+        .error {
+            color: red;
+            font-size: 12px;
+        }
+
+        button {
+            margin-top: 15px;
+            background: #007bff;
+            color: white;
+            border: none;
+            font-size: 15px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="box">
+        <h2>Online Voting Registration</h2>
+        <form onsubmit="return checkAll()">
+
+            <label>Name</label>
+            <input type="text" id="name">
+            <div class="error" id="nameError"></div>
+
+            <label>Email</label>
+            <input type="text" id="email">
+            <div class="error" id="emailError"></div>
+
+            <label>Date of Birth</label>
+            <input type="date" id="dob" onchange="checkAge()">
+            <div class="error" id="ageError"></div>
+
+            <label>Age</label>
+            <input type="text" id="age" readonly>
+
+            <label>Gender</label>
+            <div class="gender">
+                <input type="radio" name="gender" value="Male"> Male
+                <input type="radio" name="gender" value="Female"> Female
+            </div>
+            <div class="error" id="genderError"></div>
+
+            <label>Voter ID</label>
+            <input type="text" id="voterid" onblur="checkVoterId()">
+            <div class="error" id="voterError"></div>
+
+            <label>Phone Number</label>
+            <input type="text" id="phone" onblur="checkPhone()">
+            <div class="error" id="phoneError"></div>
+
+            <label>Aadhar Number</label>
+            <input type="text" id="aadhar" onblur="checkAadhar()">
+            <div class="error" id="aadharError"></div>
+
+            <label>Citizenship</label>
+            <input type="text" id="citizenship">
+            <div class="error" id="citizenshipError"></div>
+
+            <label>Address</label>
+            <textarea id="address" rows="3"></textarea>
+            <div class="error" id="addressError"></div>
+
+            <label>State</label>
+            <select id="state">
+                <option value="">--Select State--</option>
+                <option>Andhra Pradesh</option>
+                <option>Telangana</option>
+                <option>Tamil Nadu</option>
+                <option>Karnataka</option>
+                <option>Kerala</option>
+                <option>Maharashtra</option>
+                <option>Delhi</option>
+                <option>Others</option>
+            </select>
+            <div class="error" id="stateError"></div>
+
+            <button type="submit">Register</button>
+        </form>
+    </div>
+
+    <script>
+        function checkAge() {
+            var dob = document.getElementById("dob");
+            var age = document.getElementById("age");
+            var ageError = document.getElementById("ageError");
+
+            if (dob.value == "") return false;
+
+            var today = new Date();
+            var birthDate = new Date(dob.value);
+            var ageVal = today.getFullYear() - birthDate.getFullYear();
+            var m = today.getMonth() - birthDate.getMonth();
+            if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) ageVal--;
+
+            if (ageVal < 18) {
+                ageError.innerHTML = "Age must be >= 18";
+                age.value = "";
+                return false;
+            }
+
+            ageError.innerHTML = "";
+            age.value = ageVal;
+            return true;
+        }
+
+        function checkVoterId() {
+            var voterid = document.getElementById("voterid");
+            var voterError = document.getElementById("voterError");
+            if (voterid.value.length != 10) {
+                voterError.innerHTML = "Voter ID must contain 10 digits";
+                return false;
+            }
+            voterError.innerHTML = "";
+            return true;
+        }
+
+        function checkPhone() {
+            var phone = document.getElementById("phone");
+            var phoneError = document.getElementById("phoneError");
+            phone.value = phone.value.replace(/\D/g, "");
+            var first = phone.value.charAt(0);
+            if (phone.value.length != 10 || first < '6') {
+                phoneError.innerHTML = "Phone must start with 6-9 and have 10 digits";
+                return false;
+            }
+            phoneError.innerHTML = "";
+            return true;
+        }
+
+        function checkGender() {
+            var g = document.getElementsByName("gender");
+            var genderError = document.getElementById("genderError");
+            if (![...g].some(r => r.checked)) {
+                genderError.innerHTML = "Gender is required";
+                return false;
+            }
+            genderError.innerHTML = "";
+            return true;
+        }
+
+        function checkAadhar() {
+            var aadhar = document.getElementById("aadhar");
+            var aadharError = document.getElementById("aadharError");
+            aadhar.value = aadhar.value.replace(/\D/g, "");
+            if (aadhar.value.length != 12) {
+                aadharError.innerHTML = "Aadhar must contain 12 digits";
+                return false;
+            }
+            aadharError.innerHTML = "";
+            return true;
+        }
+
+        function checkAll() {
+            var name = document.getElementById("name");
+            var nameError = document.getElementById("nameError");
+            var email = document.getElementById("email");
+            var emailError = document.getElementById("emailError");
+            var citizenship = document.getElementById("citizenship");
+            var citizenshipError = document.getElementById("citizenshipError");
+            var address = document.getElementById("address");
+            var addressError = document.getElementById("addressError");
+            var state = document.getElementById("state");
+            var stateError = document.getElementById("stateError");
+
+            if (name.value == "") { nameError.innerHTML = "Name is required"; return false; } else nameError.innerHTML = "";
+
+            var emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+            if (!emailPattern.test(email.value)) { emailError.innerHTML = "Invalid email format"; return false; } else emailError.innerHTML = "";
+
+            if (!checkAge() || !checkGender() || !checkVoterId() || !checkPhone() || !checkAadhar()) {
+                alert("Please correct the errors before submitting");
+                return false;
+            }
+
+            if (citizenship.value == "") { citizenshipError.innerHTML = "Citizenship is required"; return false; } else citizenshipError.innerHTML = "";
+            if (address.value == "") { addressError.innerHTML = "Address is required"; return false; } else addressError.innerHTML = "";
+            if (state.value == "") { stateError.innerHTML = "State is required"; return false; } else stateError.innerHTML = "";
+
+            alert("Registration Successful");
+            return true;
+        }
+    </script>
+</body>
+
+</html>
